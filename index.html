@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aiswaryaaaaaa 💖🎂</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  color:white;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  position:relative;
+  opacity:0;
+  transition:0.5s;
+}
+.page.active{
+  display:block;
+  opacity:1;
+}
+
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  width:260px;
+}
+
+.center > *{ margin:12px 0; }
+
+h1,h2,p{margin:0;}
+
+img{
+  width:240px;
+  height:300px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.big-meme{
+  width:100%;
+  height:auto;
+  max-height:70vh;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+
+.slideshow{
+  position:relative;
+  width:240px;
+  height:300px;
+  margin:auto;
+}
+
+.slideshow img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+}
+
+.slideshow img.active{
+  display:block;
+}
+
+/* 🎈 BALLOONS */
+.balloons{
+  position:absolute;
+  bottom:-100px;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+}
+
+.balloons span{
+  width:40px;
+  height:55px;
+  border-radius:50%;
+  position:relative;
+  animation:float 6s linear infinite;
+}
+
+.balloons span::after{
+  content:'';
+  position:absolute;
+  width:2px;
+  height:40px;
+  background:white;
+  left:50%;
+  top:55px;
+}
+
+@keyframes float{
+  0%{ transform:translateY(0); opacity:1; }
+  100%{ transform:translateY(-110vh); opacity:0; }
+}
+
+.balloons span:nth-child(1){ background:#ff4d6d; animation-duration:5s; }
+.balloons span:nth-child(2){ background:#ffd93d; animation-duration:6s; }
+.balloons span:nth-child(3){ background:#6bcB77; animation-duration:7s; }
+.balloons span:nth-child(4){ background:#4d96ff; animation-duration:8s; }
+.balloons span:nth-child(5){ background:#ff6b6b; animation-duration:6.5s; }
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 0 -->
+<div class="page active" id="p0">
+  <div class="center">
+    <h1>🎉 ITS YOUR BIRTHDAY 🎉</h1>
+    <img src="meme2.jpg" class="big-meme">
+    <button onclick="startApp()">Start ▶️</button>
+  </div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+  <div class="center">
+    <h2>...</h2>
+    <img src="img1.jpg">
+    <button onclick="go(2)">Tap here👀</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div class="center">
+    <h1>Fahaaaa...💩</h1>
+    <div class="slideshow">
+      <img src="img1.jpg" class="active">
+      <img src="img2.jpg">
+      <img src="img3.jpg">
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <div class="center">
+    <h1>WAITTT...😂</h1>
+    <img src="daaamn.jpg" class="big-meme">
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div class="center">
+    <img src="earth.jpg" class="big-meme">
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <div class="center">
+    <h1>Still here? 😏</h1>
+    <img src="meme1.jpg" class="big-meme">
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+  <div class="center">
+    <h1>Finally...💖</h1>
+    <p><br>Happy Birthday 🫂✨</p>
+  </div>
+
+  <!-- 🎈 BALLOONS -->
+  <div class="balloons">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+<!-- 🔊 AUDIO -->
+<audio id="bgMusic" src="song.mp3" loop></audio>
+<audio id="shock" src="shock.mp3"></audio>
+<audio id="fahaa" src="fahaa.mp3"></audio>
+<audio id="damn" src="damnnn.mp3"></audio>
+<audio id="drama" src="dramatic.mp3"></audio>
+
+<script>
+let slideTimer;
+
+function startApp(){
+  let music = document.getElementById('bgMusic');
+  music.volume = 0.6;
+  music.play();
+
+  let s=document.getElementById('shock');
+  s.currentTime=0;
+  s.play();
+
+  setTimeout(()=>go(1),300);
+}
+
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+
+  if(n==2){
+    let f=document.getElementById('fahaa');
+    f.currentTime=0;
+    setTimeout(()=>f.play(),80);
+
+    startSlide();
+    setTimeout(()=>go(3),7000);
+  }
+
+  if(n==3){
+    setTimeout(()=>{
+      let d=document.getElementById('damn');
+      d.currentTime=0;
+      d.play();
+    },400);
+
+    setTimeout(()=>go(4),4000);
+  }
+
+  if(n==4){
+    setTimeout(()=>go(5),4000);
+  }
+
+  if(n==5){
+    // 🎵 fade out music here
+    let music = document.getElementById('bgMusic');
+
+    let fade = setInterval(()=>{
+      if(music.volume > 0.05){
+        music.volume -= 0.05;
+      } else {
+        music.pause();
+        clearInterval(fade);
+      }
+    },200);
+
+    setTimeout(()=>go(6),4000);
+  }
+
+  if(n==6){
+    let dr=document.getElementById('drama');
+    dr.currentTime=0;
+    dr.play();
+  }
+}
+
+function startSlide(){
+  clearInterval(slideTimer);
+
+  const slides = document.querySelectorAll('#p2 .slideshow img');
+  let i = 0;
+
+  slideTimer=setInterval(()=>{
+    slides.forEach(s=>s.classList.remove('active'));
+    slides[i].classList.add('active');
+    i=(i+1)%slides.length;
+  },1200);
+}
+</script>
+
+</body>
+</html>
